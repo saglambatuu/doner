@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Dönerie | Et Döner Catering</title>
+    <!-- Modern ve şık fontlar -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 50% 0%, #590F0F 0%, #2E0606 70%);
+            color: #F5E6C8;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 2rem 1.5rem;
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 6rem;
+        }
+
+        /* Typography */
+        h1, h2, h3, .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            color: #D4AF37;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 60px;
+            height: 3px;
+            background: #D4AF37;
+            border-radius: 2px;
+        }
+
+        p {
+            font-weight: 300;
+            font-size: 1.1rem;
+            color: #ebdcc8;
+        }
+
+        /* Header / Logo alanı */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 1.8rem;
+            padding-top: 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: rgba(0,0,0,0.2);
+            backdrop-filter: blur(12px);
+            padding: 1.2rem 2.8rem;
+            border-radius: 60px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .logo-icon {
+            font-size: 2.8rem;
+            line-height: 1;
+            color: #D4AF37;
+            filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.6));
+        }
+
+        .logo-text {
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: #D4AF37;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+            margin-left: 0.2rem;
+        }
+
+        .slogan {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.4rem;
+            font-weight: 400;
+            color: #ebdcc8;
+            max-width: 600px;
+            opacity: 0.9;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: #D4AF37;
+            color: #2E0606;
+            border: none;
+            padding: 1rem 2.8rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.25);
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 0.8rem;
+        }
+
+        .btn-primary:hover {
+            background: #c9a633;
+            box-shadow: 0 12px 28px rgba(212, 175, 55, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Bölüm stilleri */
+        section {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .about-text {
+            font-size: 1.2rem;
+            max-width: 750px;
+            background: rgba(0,0,0,0.15);
+            backdrop-filter: blur(8px);
+            padding: 2rem 2.5rem;
+            border-radius: 24px;
+            border-left: 4px solid #D4AF37;
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        /* Hizmetler grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 1.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .service-card {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 24px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: transform 0.3s ease, border-color 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(212, 175, 55, 0.6);
+            background: rgba(255,255,255,0.06);
+        }
+
+        .service-icon {
+            font-size: 2.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .service-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: #D4AF37;
+            letter-spacing: 0.8px;
+        }
+
+        /* Menü açıklama */
+        .menu-concept {
+            background: rgba(0,0,0,0.25);
+            backdrop-filter: blur(14px);
+            border-radius: 28px;
+            padding: 2.8rem;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .menu-concept p {
+            font-size: 1.2rem;
+        }
+
+        .highlight {
+            color: #D4AF37;
+            font-weight: 600;
+        }
+
+        /* İletişim ve form */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+            background: rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+            padding: 2.2rem;
+            border-radius: 24px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-icon {
+            font-size: 1.6rem;
+            color: #D4AF37;
+        }
+
+        .quote-form {
+            background: rgba(0,0,0,0.2);
+            backdrop-filter: blur(12px);
+            padding: 2.2rem;
+            border-radius: 24px;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            display: flex;
+            flex-direction: column;
+            gap: 1.4rem;
+        }
+
+        .quote-form h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            color: #ebdcc8;
+        }
+
+        input, select, textarea {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 12px;
+            padding: 0.9rem 1.2rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            color: #F5E6C8;
+            outline: none;
+            transition: border-color 0.3s, background 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #D4AF37;
+            background: rgba(255,255,255,0.12);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .btn-submit {
+            background: #D4AF37;
+            color: #2E0606;
+            font-weight: 700;
+            border: none;
+            padding: 1rem;
+            border-radius: 40px;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 0.5rem;
+        }
+
+        .btn-submit:hover {
+            background: #e0bc4a;
+            box-shadow: 0 10px 24px rgba(212, 175, 55, 0.5);
+        }
+
+        .form-message {
+            font-size: 0.95rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            border-top: 1px solid rgba(212, 175, 55, 0.25);
+            padding-top: 2.5rem;
+            margin-top: 2rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 1.5rem 1rem;
+            }
+            .container {
+                gap: 4rem;
+            }
+            h2 {
+                font-size: 2.2rem;
+            }
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .logo-text {
+                font-size: 2.4rem;
+            }
+            .logo {
+                padding: 0.8rem 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero / Logo Bölümü -->
+        <header class="hero">
+            <div class="logo">
+                <span class="logo-icon">🥩</span>
+                <span class="logo-text">DÖNERIE</span>
+            </div>
+            <p class="slogan">"Lezzetin, emeğin ve ustalığın birleştiği bir yolculuk."</p>
+            <a href="#teklif" class="btn-primary">Hızlı Teklif Al</a>
+        </header>
+
+        <!-- Hakkımızda -->
+        <section id="hakkimizda">
+            <h2>Hakkımızda</h2>
+            <div class="about-text">
+                Çeyrek asrı aşan tecrübemizle, geleneksel et döner sanatını modernize ederek seçkin davetlerinize taşıyoruz.
+            </div>
+        </section>
+
+        <!-- Organizasyon Türleri -->
+        <section id="hizmetler">
+            <h2>Organizasyonlar</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">💍</div>
+                    <div class="service-title">Düğün</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎂</div>
+                    <div class="service-title">Doğum Günü</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏢</div>
+                    <div class="service-title">Kurumsal Etkinlik</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎉</div>
+                    <div class="service-title">Açılış & Bahçe Partisi</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">👨‍👩‍👧‍👦</div>
+                    <div class="service-title">Aile Buluşması</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menü / Paket Konsepti -->
+        <section id="menu">
+            <h2>Menü Yaklaşımımız</h2>
+            <div class="menu-concept">
+                <p>
+                    <span class="highlight">Standart paketler yok.</span> Her davet özeldir.  
+                    Misafir sayınıza ve iştahınıza göre <span class="highlight">et döner kilogramını</span> siz belirlersiniz.  
+                    Ustalarımız, özel terbiye edilmiş döneri yerinde hazırlar; size sadece lezzetin tadını çıkarmak kalır.
+                </p>
+                <p style="font-weight: 300; font-style: italic;">
+                    Minimum 50 kişilik organizasyonlar için hizmet vermekteyiz. Detaylı fiyat teklifi için formu doldurun.
+                </p>
+            </div>
+        </section>
+
+        <!-- İletişim & Teklif Formu -->
+        <section id="teklif">
+            <h2>İletişim & Teklif</h2>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="contact-icon">📞</span>
+                        <span>+90 555 123 45 67</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">✉️</span>
+                        <span>info@donerie.com</span>
+                    </div>
+                    <p style="font-size: 0.95rem; margin-top: 1rem; opacity: 0.8;">
+                        Bize ulaşın, etkinliğiniz için özel teklifimizi hemen hazırlayalım.
+                    </p>
+                </div>
+                <div class="quote-form" id="form-kutusu">
+                    <h3>Hızlı Teklif Al</h3>
+                    <form id="teklifForm">
+                        <div class="form-group">
+                            <label for="ad">Ad Soyad *</label>
+                            <input type="text" id="ad" name="ad" placeholder="Adınız ve soyadınız" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefon">Telefon *</label>
+                            <input type="tel" id="telefon" name="telefon" placeholder="05XX XXX XX XX" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-posta</label>
+                            <input type="email" id="email" name="email" placeholder="ornek@mail.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="etkinlik">Etkinlik Türü</label>
+                            <select id="etkinlik" name="etkinlik">
+                                <option value="">Seçiniz</option>
+                                <option>Düğün</option>
+                                <option>Doğum Günü</option>
+                                <option>Kurumsal Etkinlik</option>
+                                <option>Açılış & Bahçe Partisi</option>
+                                <option>Aile Buluşması</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="kisi">Yaklaşık Misafir Sayısı *</label>
+                            <input type="number" id="kisi" name="kisi" placeholder="Örn: 80" min="50" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="mesaj">Eklemek istedikleriniz</label>
+                            <textarea id="mesaj" name="mesaj" placeholder="Tercihleriniz, özel istekler..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">Teklif İste</button>
+                        <div id="formMesaj" class="form-message" style="color: #D4AF37;">Talebiniz alındı, en kısa sürede dönüş yapacağız.</div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            © 2025 Dönerie. Tüm hakları saklıdır. | Lezzetin ustalıkla buluştuğu adres.
+        </footer>
+    </div>
+
+    <!-- Basit form mesajı gösterimi için JS -->
+    <script>
+        const form = document.getElementById('teklifForm');
+        const mesajDiv = document.getElementById('formMesaj');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Form alanlarını kontrol et (temel)
+            const ad = document.getElementById('ad').value.trim();
+            const telefon = document.getElementById('telefon').value.trim();
+            const kisi = document.getElementById('kisi').value;
+            if (!ad || !telefon || !kisi) {
+                alert('Lütfen en azından ad, telefon ve misafir sayısını giriniz.');
+                return;
+            }
+            // Başarı mesajı göster
+            mesajDiv.style.display = 'block';
+            form.reset();
+            // 5 saniye sonra mesajı gizle
+            setTimeout(() => {
+                mesajDiv.style.display = 'none';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
